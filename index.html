@@ -3,147 +3,143 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ultimate Hiking Checklist — Sabrina Allam</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<title>Ultimate Hiking Checklist | Sabrina Allam</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --red:        #AE524A;
-    --red-dark:   #8C3E37;
+    --red:        #A3574F;
+    --red-dark:   #8A463F;
     --red-light:  #C97A72;
-    --cream:      #F5F0EA;
-    --cream-mid:  #EDE6DC;
-    --cream-card: #FAF7F3;
-    --ink:        #1C1A18;
-    --ink-mid:    #3A3530;
-    --ink-light:  #6B6259;
-    --ink-faint:  #A89E94;
-    --border:     rgba(174,82,74,0.13);
-    --border-light: rgba(0,0,0,0.07);
+    --pill:       #F6E3DD;
+    --bg:         #F5F5F2;
+    --card:       #FFFFFF;
+    --ink:        #2A2C1F;
+    --ink-mid:    #3A3B32;
+    --ink-light:  #65665C;
+    --ink-faint:  #9A9B90;
+    --line:       #E2E3DC;
+    --border:     #E2E3DC;
+    --border-light: #E2E3DC;
   }
 
   body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--cream);
+    font-family: 'Inter', system-ui, sans-serif;
+    background: #FFFFFF;
     color: var(--ink);
     -webkit-font-smoothing: antialiased;
+    font-size: 16px;
   }
 
+  /* Header */
   .hero {
-    background: var(--ink);
-    padding: 60px 24px 52px;
+    background: var(--bg);
+    padding: 64px 24px 48px;
     text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse 70% 55% at 50% 110%, rgba(174,82,74,0.28) 0%, transparent 70%);
-    pointer-events: none;
   }
   .hero-eyebrow {
-    font-size: 10px;
+    display: inline-block;
+    background: var(--pill);
+    color: var(--ink);
+    border-radius: 99px;
+    padding: 5px 14px;
+    font-size: 14px;
     font-weight: 500;
-    letter-spacing: 3.5px;
-    text-transform: uppercase;
-    color: var(--red-light);
-    margin-bottom: 14px;
+    margin-bottom: 22px;
   }
   .hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(36px, 7vw, 62px);
-    font-weight: 400;
-    color: var(--cream);
-    line-height: 1.1;
-    margin-bottom: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    line-height: 1.12;
+    margin-bottom: 16px;
   }
-  .hero h1 em { font-style: italic; color: var(--red-light); }
+  .hero h1 em { font-style: normal; color: var(--red); }
   .hero-sub {
-    font-size: 13px;
-    font-weight: 300;
-    color: var(--ink-faint);
-    margin: 0 auto 36px;
-    max-width: 380px;
-    line-height: 1.7;
+    font-size: 18px;
+    color: var(--ink-light);
+    margin: 0 auto 30px;
+    max-width: 560px;
+    line-height: 1.6;
   }
 
-  .tab-bar { display: flex; justify-content: center; gap: 6px; position: relative; z-index: 1; }
+  .tab-bar { display: inline-flex; gap: 6px; background: #FFFFFF; border: 1px solid var(--line); border-radius: 99px; padding: 5px; }
   .tab-btn {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    padding: 10px 30px;
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 3px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 11px 26px;
+    border: 0;
+    border-radius: 99px;
     background: transparent;
-    color: rgba(255,255,255,0.4);
+    color: var(--ink-light);
     cursor: pointer;
     transition: all 0.2s;
   }
-  .tab-btn:hover { color: rgba(255,255,255,0.7); border-color: rgba(174,82,74,0.4); }
-  .tab-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn.active { background: var(--red); color: #fff; }
 
-  .main { max-width: 920px; margin: 0 auto; padding: 44px 20px 80px; }
+  .main { max-width: 1120px; margin: 0 auto; padding: 40px 20px 72px; }
 
+  /* Trip details */
   .meta-bar {
-    background: var(--cream-card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 18px 24px;
-    margin-bottom: 32px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
     display: flex;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 20px;
   }
-  .meta-field { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 130px; }
-  .meta-label { font-size: 10px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-faint); }
+  .meta-field { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 160px; }
+  .meta-label { font-size: 13px; font-weight: 600; color: var(--ink-light); }
   .meta-input {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
     color: var(--ink);
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid var(--border-light);
-    padding: 4px 0;
+    background: var(--bg);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 10px 12px;
     outline: none;
     width: 100%;
     transition: border-color 0.2s;
   }
-  .meta-input:focus { border-color: var(--red); }
+  .meta-input:focus { border-color: var(--red); background: #fff; }
   .meta-input::placeholder { color: var(--ink-faint); }
 
-  .progress-wrap { margin-bottom: 32px; }
-  .progress-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
-  .progress-label { font-size: 10px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-light); }
-  .progress-count { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 400; color: var(--red); }
-  .progress-bar-track { height: 2px; background: var(--border-light); border-radius: 2px; overflow: hidden; }
-  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--red-dark), var(--red-light)); border-radius: 2px; transition: width 0.4s ease; width: 0%; }
+  /* Progress */
+  .progress-wrap { margin-bottom: 28px; }
+  .progress-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .progress-label { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .progress-count { font-family: 'DM Sans', sans-serif; font-size: 22px; font-weight: 700; color: var(--red); }
+  .progress-bar-track { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: var(--red); border-radius: 99px; transition: width 0.4s ease; width: 0%; }
 
   .all-done {
     display: none;
     text-align: center;
-    padding: 20px;
-    background: rgba(174,82,74,0.06);
-    border: 1px solid rgba(174,82,74,0.18);
-    border-radius: 8px;
+    padding: 22px;
+    background: var(--pill);
+    border-radius: 14px;
     margin-bottom: 24px;
   }
   .all-done.show { display: block; }
-  .all-done-emoji { font-size: 26px; margin-bottom: 6px; }
-  .all-done-text { font-family: 'Playfair Display', serif; font-size: 18px; font-style: italic; color: var(--red); }
+  .all-done-emoji { font-size: 28px; margin-bottom: 6px; }
+  .all-done-text { font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 700; color: var(--ink); }
 
-  .checklist-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+  /* Cards */
+  .checklist-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px; }
 
   .category {
-    background: var(--cream-card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 22px 20px 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px 20px 18px;
     animation: fadeUp 0.35s ease both;
   }
   @keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
@@ -151,45 +147,46 @@
   .category-header {
     display: flex;
     align-items: center;
-    gap: 9px;
-    margin-bottom: 14px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--border);
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
   }
-  .category-icon { font-size: 15px; }
-  .category-title { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 600; color: var(--ink); }
-  .category-tally { margin-left: auto; font-size: 11px; color: var(--ink-faint); white-space: nowrap; }
+  .category-icon { font-size: 20px; }
+  .category-title { font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 700; color: var(--ink); }
+  .category-tally { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--ink-light); background: var(--bg); border-radius: 99px; padding: 3px 10px; white-space: nowrap; }
 
   .checklist { list-style: none; }
-  .checklist li { margin-bottom: 1px; }
-  .checklist li.sub-item { padding-left: 24px; }
+  .checklist li { margin-bottom: 2px; }
+  .checklist li.sub-item { padding-left: 30px; }
 
   .check-label {
     display: flex;
     align-items: flex-start;
-    gap: 9px;
-    padding: 6px 8px;
-    border-radius: 5px;
+    gap: 12px;
+    padding: 8px 8px;
+    border-radius: 8px;
     cursor: pointer;
     transition: background 0.15s;
     -webkit-tap-highlight-color: transparent;
   }
-  .check-label:hover { background: rgba(174,82,74,0.05); }
+  .check-label:hover { background: var(--bg); }
   .check-label input[type="checkbox"] { display: none; }
 
   .check-box {
-    width: 16px; height: 16px; min-width: 16px;
-    border: 1.5px solid #C8BDB6;
-    border-radius: 3px;
-    margin-top: 2px;
+    width: 22px; height: 22px; min-width: 22px;
+    border: 2px solid #C9C8BE;
+    border-radius: 6px;
+    margin-top: 0px;
     transition: all 0.15s;
     display: flex; align-items: center; justify-content: center;
+    background: #fff;
   }
   .check-box::after {
     content: '';
-    width: 8px; height: 5px;
-    border-left: 2px solid #fff;
-    border-bottom: 2px solid #fff;
+    width: 10px; height: 6px;
+    border-left: 2.5px solid #fff;
+    border-bottom: 2.5px solid #fff;
     transform: rotate(-45deg) scale(0);
     transition: transform 0.12s ease;
     margin-top: -2px;
@@ -198,10 +195,10 @@
   .check-label input:checked ~ .check-box::after { transform: rotate(-45deg) scale(1); }
 
   .check-text {
-    font-size: 13.5px;
-    font-weight: 300;
+    font-size: 16px;
+    font-weight: 400;
     color: var(--ink-mid);
-    line-height: 1.5;
+    line-height: 1.45;
     flex: 1;
     transition: color 0.15s, opacity 0.15s;
   }
@@ -209,17 +206,11 @@
     color: var(--ink-faint);
     text-decoration: line-through;
     text-decoration-color: var(--red-light);
-    opacity: 0.55;
   }
 
-  .check-text[contenteditable="true"] {
-    outline: none;
-    border-radius: 3px;
-    padding: 0 3px;
-    min-width: 40px;
-  }
+  .check-text[contenteditable="true"] { outline: none; border-radius: 4px; padding: 0 3px; min-width: 40px; }
   .check-text[contenteditable="true"]:focus {
-    background: rgba(174,82,74,0.06);
+    background: var(--pill);
     text-decoration: none !important;
     opacity: 1 !important;
     color: var(--ink-mid) !important;
@@ -228,78 +219,77 @@
   .add-row-btn {
     display: flex;
     align-items: center;
-    gap: 7px;
-    margin-top: 8px;
-    padding: 5px 8px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 12px;
-    font-weight: 400;
-    color: var(--ink-faint);
+    gap: 8px;
+    margin-top: 10px;
+    padding: 10px 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink-light);
     background: transparent;
-    border: 1px dashed rgba(174,82,74,0.2);
-    border-radius: 5px;
+    border: 1.5px dashed var(--line);
+    border-radius: 10px;
     cursor: pointer;
     width: 100%;
     text-align: left;
     transition: all 0.18s;
   }
-  .add-row-btn:hover { border-color: var(--red); color: var(--red); background: rgba(174,82,74,0.04); }
-  .add-row-btn span { font-size: 16px; line-height: 1; }
+  .add-row-btn:hover { border-color: var(--red); color: var(--red); }
+  .add-row-btn span { font-size: 18px; line-height: 1; }
 
   .delete-btn {
     background: none;
     border: none;
     cursor: pointer;
-    padding: 2px 4px;
+    padding: 2px 6px;
     color: transparent;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1;
-    border-radius: 3px;
+    border-radius: 6px;
     transition: color 0.15s, background 0.15s;
     flex-shrink: 0;
-    margin-top: 2px;
   }
   .check-label:hover .delete-btn { color: var(--ink-faint); }
-  .delete-btn:hover { color: var(--red) !important; background: rgba(174,82,74,0.08); }
+  .delete-btn:hover { color: var(--red) !important; background: var(--pill); }
+  @media (hover: none) { .delete-btn { color: var(--ink-faint); } }
 
+  /* Buttons */
   .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
     margin-top: 36px;
     padding-top: 28px;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--line);
   }
   .btn {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    padding: 11px 22px;
-    border-radius: 3px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 14px 26px;
+    border-radius: 10px;
     cursor: pointer;
     transition: all 0.2s;
     border: none;
   }
   .btn-primary { background: var(--red); color: #fff; }
   .btn-primary:hover { background: var(--red-dark); }
-  .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--ink-light); }
-  .btn-ghost:hover { border-color: var(--red); color: var(--red); }
+  .btn-ghost { background: #fff; border: 1.5px solid var(--red); color: var(--red); }
+  .btn-ghost:hover { background: var(--pill); }
 
   .footer-note {
     text-align: center;
-    padding: 28px 20px 40px;
-    font-size: 12px;
-    color: var(--ink-faint);
-    line-height: 2;
-    border-top: 1px solid var(--border);
-    max-width: 920px;
+    padding: 32px 20px 48px;
+    font-size: 15px;
+    color: var(--ink-light);
+    line-height: 1.9;
+    border-top: 1px solid var(--line);
+    max-width: 1120px;
     margin: 0 auto;
   }
-  .footer-note a { color: var(--red); text-decoration: none; }
+  .footer-note a { color: var(--red); text-decoration: none; font-weight: 500; }
   .footer-note a:hover { text-decoration: underline; }
-  .footer-links { display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 4px; }
+  .footer-links { display: flex; justify-content: center; align-items: center; gap: 22px; flex-wrap: wrap; margin-top: 6px; }
 
   .tab-panel { display: none; }
   .tab-panel.active { display: block; }
@@ -307,38 +297,30 @@
   .modal-overlay { display: none; }
   .inline-confirm {
     display: none;
-    background: var(--cream-card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 16px 20px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 22px;
     margin-top: 20px;
     width: 100%;
     text-align: center;
     animation: fadeUp 0.2s ease both;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
   }
   .inline-confirm.show { display: block; }
-  .inline-confirm-message {
-    font-size: 12px;
-    font-weight: 300;
-    color: var(--ink-light);
-    line-height: 1.5;
-    margin-bottom: 12px;
-  }
-  .inline-confirm-buttons { display: flex; gap: 8px; justify-content: center; }
+  .inline-confirm-message { font-size: 15px; color: var(--ink-light); line-height: 1.5; margin-bottom: 14px; }
+  .inline-confirm-buttons { display: flex; gap: 10px; justify-content: center; }
   .modal-btn {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    padding: 8px 18px;
-    border-radius: 3px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 10px;
     cursor: pointer;
     border: none;
     transition: all 0.2s;
   }
-  .modal-btn-cancel { background: transparent; border: 1px solid var(--border); color: var(--ink-light); }
+  .modal-btn-cancel { background: #fff; border: 1.5px solid var(--line); color: var(--ink-light); }
   .modal-btn-cancel:hover { border-color: var(--red); color: var(--red); }
   .modal-btn-confirm { background: var(--red); color: #fff; }
   .modal-btn-confirm:hover { background: var(--red-dark); }
@@ -348,7 +330,7 @@
     align-items: center;
     color: var(--ink-faint);
     text-decoration: none;
-    opacity: 0.5;
+    opacity: 0.6;
     transition: opacity 0.15s, color 0.15s;
     margin-left: 5px;
     flex-shrink: 0;
@@ -361,17 +343,17 @@
     background: none;
     border: none;
     cursor: pointer;
-    padding: 3px 5px;
+    padding: 3px 6px;
     color: var(--ink-faint);
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1;
-    border-radius: 3px;
+    border-radius: 6px;
     transition: color 0.15s, background 0.15s;
     margin-left: 4px;
     flex-shrink: 0;
-    opacity: 0.4;
+    opacity: 0.5;
   }
-  .cat-restore-btn:hover { color: var(--red) !important; background: rgba(174,82,74,0.08); opacity: 1; }
+  .cat-restore-btn:hover { color: var(--red) !important; background: var(--pill); opacity: 1; }
 
   .print-branding {
     display: none;
@@ -379,32 +361,18 @@
     padding: 20px 0 8px;
     border-top: 1px solid #ddd;
     margin-top: 24px;
-    font-family: 'DM Sans', sans-serif;
   }
-  .print-branding-name {
-    font-family: 'Playfair Display', serif;
-    font-size: 15px;
-    font-weight: 400;
-    color: #AE524A;
-    letter-spacing: 0.5px;
-  }
-  .print-branding-sub {
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: #A89E94;
-    margin-top: 3px;
-  }
+  .print-branding-name { font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 700; color: #A3574F; }
+  .print-branding-sub { font-size: 11px; color: #9A9B90; margin-top: 3px; }
   @media print {
     .hero { padding: 24px; background: white !important; }
-    .hero::before { display: none; }
     .hero-eyebrow, .hero-sub, .tab-bar { display: none !important; }
-    .hero h1 { color: var(--ink) !important; font-size: 28px; }
+    .hero h1 { font-size: 28px; }
     .tab-panel { display: block !important; }
     .tab-panel.print-hide { display: none !important; }
     .actions, .footer-note, .add-row-btn, .delete-btn, .cat-restore-btn { display: none !important; }
     .print-branding { display: block !important; }
-    .print-branding a { color: #AE524A !important; text-decoration: none !important; }
+    .print-branding a { color: #A3574F !important; text-decoration: none !important; }
     .main { padding: 16px 0; }
     .category { break-inside: avoid; border: 1px solid #ddd; }
     .progress-wrap, .all-done, .meta-bar { display: none !important; }
@@ -414,16 +382,19 @@
 
   @media (max-width: 580px) {
     .checklist-grid { grid-template-columns: 1fr; }
-    .hero { padding: 44px 16px 40px; }
+    .hero { padding: 44px 16px 36px; }
+    .hero-sub { font-size: 16px; }
+    .tab-btn { padding: 10px 18px; font-size: 15px; }
   }
 </style>
+
 </head>
 <body>
 
 <div class="hero">
-  <p class="hero-eyebrow">Sabrina Allam · Trail Resources</p>
-  <h1>The Ultimate<br><em>Hiking Checklist</em></h1>
-  <p class="hero-sub">Pack smart. Hike further. Add your own items, tick as you go — progress saves automatically.</p>
+  <p class="hero-eyebrow">Free hiking resource</p>
+  <h1>The Ultimate <em>Hiking Checklist</em></h1>
+  <p class="hero-sub">Pack smart. Hike further. Add your own items and tick as you go. Your progress saves automatically.</p>
   <div class="tab-bar">
     <button class="tab-btn active" onclick="switchTab('day', this)">☀ Day Hike</button>
     <button class="tab-btn" onclick="switchTab('overnight', this)">🌙 Overnight</button>
@@ -1160,16 +1131,11 @@
   function sendHeight() {
     var activePanel = document.querySelector('.tab-panel.active');
     if (!activePanel) return;
-    var tab = activePanel.id;
-    var isMobile = window.innerWidth < 768;
-    var height;
-    if (tab === 'panel-day') {
-      height = isMobile ? 3400 : 2000;
-    } else {
-      height = isMobile ? 5200 : 4600;
-    }
-    window.parent.postMessage({ type: 'resize', height: height, tab: tab }, '*');
+    var height = Math.ceil(document.body.getBoundingClientRect().height) + 10;
+    window.parent.postMessage({ type: 'resize', height: height, tab: activePanel.id }, '*');
   }
+  if (window.ResizeObserver) { new ResizeObserver(function(){ sendHeight(); }).observe(document.body); }
+  document.addEventListener('click', function(){ setTimeout(sendHeight, 50); });
   window.addEventListener('load', function() {
     setTimeout(sendHeight, 300);
   });
