@@ -378,6 +378,9 @@
     .progress-wrap, .all-done, .meta-bar { display: none !important; }
     body { background: white; }
     .check-text[contenteditable] { -webkit-user-modify: read-only; }
+    .check-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; border-color: #9A9B90; }
+    .check-label input:checked ~ .check-box { background: #fff !important; border-color: #A3574F !important; }
+    .check-label input:checked ~ .check-box::after { border-color: #A3574F; transform: rotate(-45deg) scale(1); }
   }
 
   @media (max-width: 580px) {
